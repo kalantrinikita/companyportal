@@ -1,0 +1,123 @@
+@host = http://localhost:8080
+
+########## EMPLOYEES ##########
+
+### Employee: own full record
+GET {{host}}/api/employees/me
+Authorization: Basic emp1@acme.com emp123
+
+### Employee: list everyone
+GET {{host}}/api/employees
+Authorization: Basic emp1@acme.com emp123
+
+### Employee: view by id
+GET {{host}}/api/employees/3
+Authorization: Basic emp1@acme.com emp123
+
+### Employee: edit own name
+PUT {{host}}/api/employees/me
+Authorization: Basic emp1@acme.com emp123
+Content-Type: application/json
+
+{"name": "Evan Engineer"}
+
+### Employee: try to raise own salary (ignored, salary stays the same)
+PUT {{host}}/api/employees/me
+Authorization: Basic emp1@acme.com emp123
+Content-Type: application/json
+
+{"salary": 99999}
+
+### Employee: try to edit another colleague
+PUT {{host}}/api/employees/3
+Authorization: Basic emp1@acme.com emp123
+Content-Type: application/json
+
+{"name": "Hacked"}
+
+### HR: own record
+GET {{host}}/api/employees/me
+Authorization: Basic hr1@acme.com hr123
+
+### HR: list everyone
+GET {{host}}/api/employees
+Authorization: Basic hr1@acme.com hr123
+
+### HR: view one employee full record
+GET {{host}}/api/employees/2
+Authorization: Basic hr1@acme.com hr123
+
+### HR: edit an employee
+PUT {{host}}/api/employees/2
+Authorization: Basic hr1@acme.com hr123
+Content-Type: application/json
+
+{"salary": 7500}
+
+### HR: create an employee
+POST {{host}}/api/employees
+Authorization: Basic hr1@acme.com hr123
+Content-Type: application/json
+
+{
+  "email": "emp3@acme.com",
+  "password": "emp123",
+  "name": "Nina New",
+  "salary": 4800,
+  "department": "ENGINEER",
+  "role": "EMPLOYEE"
+}
+
+########## COMPANY ##########
+
+### Anyone: view company
+GET {{host}}/api/company
+Authorization: Basic emp1@acme.com emp123
+
+### HR: update company
+PUT {{host}}/api/company
+Authorization: Basic hr1@acme.com hr123
+Content-Type: application/json
+
+{"name": "Acme Global Pte Ltd", "phone": "67654321"}
+
+### Employee: try to update company
+PUT {{host}}/api/company
+Authorization: Basic emp1@acme.com emp123
+Content-Type: application/json
+
+{"name": "Hacked"}
+
+########## SALARY SLIPS ##########
+
+### HR: generate this month's slips
+POST {{host}}/api/salary-slips/generate
+Authorization: Basic hr1@acme.com hr123
+
+### HR: all slips
+GET {{host}}/api/salary-slips
+Authorization: Basic hr1@acme.com hr123
+
+### Employee: own slips
+GET {{host}}/api/salary-slips/me
+Authorization: Basic emp1@acme.com emp123
+
+### HR: one employee's slips
+GET {{host}}/api/salary-slips/employee/2
+Authorization: Basic hr1@acme.com hr123
+
+### Employee: try to view all slips
+GET {{host}}/api/salary-slips
+Authorization: Basic emp1@acme.com emp123
+
+########## AUDIT ##########
+
+GET {{host}}/api/audit
+Authorization: Basic hr1@acme.com hr123
+
+GET {{host}}/api/audit
+Authorization: Basic emp1@acme.com emp123
+
+
+### No login ###
+GET {{host}}/api/employees
